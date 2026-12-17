@@ -1,0 +1,172 @@
+{
+  "updated": "2026-12-01",
+  "source": "Magic Eye Subsea Infrastructure Dataset",
+  "cables": [
+    {
+      "id": "sea-me-we-6",
+      "name": "SEA-ME-WE 6",
+      "capacityTbps": 126,
+      "lengthKm": 21700,
+      "rfs": "2025",
+      "color": "#0ea5e9",
+      "landings": ["Singapura", "Batam", "Medan", "Mumbai", "Djibouti", "Suez", "Marseille"],
+      "coords": [
+        [1.26, 103.82], [1.13, 104.05], [3.78, 98.69], [6.0, 95.3],
+        [6.92, 79.86], [19.07, 72.87], [11.58, 43.14], [29.96, 32.55],
+        [31.26, 32.30], [37.98, 23.72], [43.29, 5.37]
+      ]
+    },
+    {
+      "id": "indigo-west",
+      "name": "INDIGO-West",
+      "capacityTbps": 36,
+      "lengthKm": 4600,
+      "rfs": "2019",
+      "color": "#06b6d4",
+      "landings": ["Singapura", "Ancol (Jakarta)", "Perth"],
+      "coords": [
+        [1.26, 103.82], [-1.0, 105.4], [-5.8, 106.5], [-6.12, 106.84],
+        [-6.35, 105.6], [-10.5, 105.7], [-21.0, 111.2], [-31.95, 115.86]
+      ]
+    },
+    {
+      "id": "indigo-central",
+      "name": "INDIGO-Central",
+      "capacityTbps": 36,
+      "lengthKm": 4600,
+      "rfs": "2019",
+      "color": "#14b8a6",
+      "landings": ["Perth", "Sydney"],
+      "coords": [
+        [-31.95, 115.86], [-35.5, 118.0], [-37.8, 136.0], [-38.5, 148.5], [-33.86, 151.21]
+      ]
+    },
+    {
+      "id": "bifrost",
+      "name": "Bifrost (Meta / Keppel / Telin)",
+      "capacityTbps": 260,
+      "lengthKm": 20000,
+      "rfs": "2025",
+      "color": "#22d3ee",
+      "landings": ["Singapura", "Jakarta", "Manado", "Davao", "Guam", "Oregon"],
+      "coords": [
+        [1.26, 103.82], [-6.12, 106.84], [-6.5, 112.8], [-5.14, 119.41],
+        [1.48, 124.84], [7.07, 125.61], [13.44, 144.79], [28.0, 175.0],
+        [41.8, -145.0], [45.52, -123.95]
+      ]
+    },
+    {
+      "id": "echo-cable",
+      "name": "Echo (Google / Meta / XL)",
+      "capacityTbps": 144,
+      "lengthKm": 17100,
+      "rfs": "2024",
+      "color": "#38bdf8",
+      "landings": ["Singapura", "Tanjung Pakis (Karawang)", "Guam", "Eureka CA"],
+      "coords": [
+        [1.26, 103.82], [-2.5, 106.2], [-6.0, 107.12], [-5.2, 118.5],
+        [2.0, 126.5], [13.44, 144.79], [30.0, 178.0], [40.80, -124.16]
+      ]
+    },
+    {
+      "id": "jakabare",
+      "name": "Jakabare (Jakarta–Kalimantan–Batam–Singapura)",
+      "capacityTbps": 12.8,
+      "lengthKm": 1330,
+      "rfs": "2009",
+      "color": "#10b981",
+      "landings": ["Jakarta", "Sungai Kakap (Pontianak)", "Batam", "Singapura"],
+      "coords": [
+        [-6.12, 106.84], [-3.8, 107.6], [-0.02, 109.18], [0.8, 106.4],
+        [1.13, 104.05], [1.26, 103.82]
+      ]
+    },
+    {
+      "id": "jasuka",
+      "name": "JaSuKa (Jawa–Sumatera–Kalimantan Backbone)",
+      "capacityTbps": 48,
+      "lengthKm": 10800,
+      "rfs": "2010",
+      "color": "#059669",
+      "landings": ["Anyer", "Kalianda", "Batam", "Pontianak", "Banjarmasin", "Surabaya"],
+      "coords": [
+        [-6.07, 105.88], [-5.75, 105.59], [-2.0, 106.1], [1.13, 104.05],
+        [-0.02, 109.18], [-3.32, 114.59], [-7.20, 112.74]
+      ]
+    },
+    {
+      "id": "palapa-ring-east",
+      "name": "Palapa Ring Timur (Nusantara Subsea)",
+      "capacityTbps": 24,
+      "lengthKm": 6878,
+      "rfs": "2019",
+      "color": "#f59e0b",
+      "landings": ["Kupang", "Ambon", "Sorong", "Manokwari", "Jayapura", "Merauke"],
+      "coords": [
+        [-10.17, 123.58], [-8.2, 125.0], [-3.69, 128.18], [-0.88, 131.25],
+        [-0.86, 134.06], [-2.53, 140.71], [-8.49, 140.40]
+      ]
+    },
+    {
+      "id": "sjc-cable",
+      "name": "SJC (South-East Asia Japan Cable)",
+      "capacityTbps": 28,
+      "lengthKm": 8900,
+      "rfs": "2013",
+      "color": "#6366f1",
+      "landings": ["Singapura", "Brunei", "Hong Kong", "Nasugbu", "Chikura (Jepang)"],
+      "coords": [
+        [1.26, 103.82], [4.90, 114.94], [14.07, 120.63], [22.28, 114.17],
+        [26.2, 125.5], [34.97, 139.95]
+      ]
+    },
+    {
+      "id": "marea-transatlantic",
+      "name": "MAREA (Trans-Atlantic High Capacity)",
+      "capacityTbps": 200,
+      "lengthKm": 6605,
+      "rfs": "2018",
+      "color": "#8b5cf6",
+      "landings": ["Virginia Beach (US)", "Bilbao (Spanyol)"],
+      "coords": [
+        [36.85, -75.97], [38.2, -55.0], [40.5, -30.0], [43.26, -2.93]
+      ]
+    },
+    {
+      "id": "dunant-cable",
+      "name": "Dunant (Google Trans-Atlantic)",
+      "capacityTbps": 250,
+      "lengthKm": 6600,
+      "rfs": "2020",
+      "color": "#ec4899",
+      "landings": ["Virginia Beach (US)", "Saint-Hilaire-de-Riez (Prancis)"],
+      "coords": [
+        [36.85, -75.97], [40.0, -52.0], [44.2, -26.0], [46.72, -1.94]
+      ]
+    },
+    {
+      "id": "2africa-ring",
+      "name": "2Africa (Lingkar Afrika–Eropa–Timur Tengah)",
+      "capacityTbps": 180,
+      "lengthKm": 45000,
+      "rfs": "2024",
+      "color": "#f97316",
+      "landings": ["Marseille", "Suez", "Djibouti", "Mombasa", "Cape Town", "Lagos", "Lisbon"],
+      "coords": [
+        [43.29, 5.37], [31.26, 32.30], [11.58, 43.14], [-4.04, 39.66],
+        [-33.92, 18.42], [6.45, 3.39], [38.72, -9.13]
+      ]
+    }
+  ],
+  "landings": [
+    { "name": "Ancol Cable Landing Station (Jakarta)", "lat": -6.12, "lng": 106.84, "cables": ["INDIGO-West", "Bifrost", "Jakabare"] },
+    { "name": "Tanjung Pakis CLS (Karawang)", "lat": -6.00, "lng": 107.12, "cables": ["Echo"] },
+    { "name": "Batam Subsea Hub", "lat": 1.13, "lng": 104.05, "cables": ["SEA-ME-WE 6", "Jakabare", "JaSuKa"] },
+    { "name": "Tuas / Changi Hub (Singapura)", "lat": 1.26, "lng": 103.82, "cables": ["SEA-ME-WE 6", "INDIGO-West", "Bifrost", "Echo", "SJC"] },
+    { "name": "Manado Pacific Gateway", "lat": 1.48, "lng": 124.84, "cables": ["Bifrost"] },
+    { "name": "Surabaya / Gresik CLS", "lat": -7.20, "lng": 112.74, "cables": ["JaSuKa"] },
+    { "name": "Perth Landing Station", "lat": -31.95, "lng": 115.86, "cables": ["INDIGO-West", "INDIGO-Central"] },
+    { "name": "Guam Pacific Relay", "lat": 13.44, "lng": 144.79, "cables": ["Bifrost", "Echo"] },
+    { "name": "Marseille Euro-Asia Hub", "lat": 43.29, "lng": 5.37, "cables": ["SEA-ME-WE 6", "2Africa"] }
+  ]
+}

@@ -1,0 +1,86 @@
+/* Motion-specific styles: SplitHeading masks, View Transition roots, reduced motion guards */
+
+.split-heading {
+  display: inline-block;
+}
+
+.split-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.split-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.route-stage {
+  will-change: transform, opacity;
+}
+
+.stagger-item {
+  will-change: transform, opacity;
+}
+
+/* Optional View Transitions API integration */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-route);
+  animation-timing-function: var(--ease-out);
+}
+
+/* Chart SVG tooltip */
+.chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: var(--z-tooltip);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  box-shadow: var(--shadow-md);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+  .cam3d-card {
+    transition: none;
+  }
+}

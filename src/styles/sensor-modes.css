@@ -1,0 +1,108 @@
+/* Tactical Sensor Modes (FLIR, NVG, CRT, Noir) & HUD overlay preserved from Magic Eye */
+
+.map-workspace[data-sensor="flir"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(195deg) saturate(2.8) contrast(1.38) brightness(0.92);
+}
+
+.map-workspace[data-sensor="nvg"] .leaflet-tile-pane {
+  filter: sepia(1) hue-rotate(74deg) saturate(2.5) contrast(1.25) brightness(0.84);
+}
+
+.map-workspace[data-sensor="crt"] .leaflet-tile-pane {
+  filter: contrast(1.25) saturate(1.35) brightness(0.88);
+}
+
+.map-workspace[data-sensor="noir"] .leaflet-tile-pane {
+  filter: grayscale(1) contrast(1.45) brightness(0.86);
+}
+
+.sensor-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 405;
+  display: none;
+}
+
+.map-workspace[data-sensor="flir"] .sensor-hud,
+.map-workspace[data-sensor="nvg"] .sensor-hud,
+.map-workspace[data-sensor="crt"] .sensor-hud,
+.map-workspace[data-sensor="noir"] .sensor-hud {
+  display: block;
+}
+
+.map-workspace[data-sensor="crt"] .sensor-hud::before,
+.map-workspace[data-sensor="nvg"] .sensor-hud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.sensor-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(45, 212, 191, 0.55);
+  border-radius: 50%;
+}
+
+.sensor-reticle::before,
+.sensor-reticle::after {
+  content: "";
+  position: absolute;
+  background: rgba(45, 212, 191, 0.65);
+}
+
+.sensor-reticle::before {
+  width: 14px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sensor-reticle::after {
+  width: 1px;
+  height: 14px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sensor-readout {
+  position: absolute;
+  left: 14px;
+  bottom: 62px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #5eead4;
+  background: rgba(5, 11, 20, 0.76);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Leaflet popup styling aligned with design tokens */
+.leaflet-popup-content-wrapper {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--bg-elevated) !important;
+}

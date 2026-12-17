@@ -1,40 +1,41 @@
-# Magic Eye
+# Magic Eye — Dashboard Pantau CCTV Lalu Lintas Live & Intel
 
-Peta CCTV live satu file (Leaflet 2D) + server Node zero-dependency.
-Versi saat ini: **v19.5** (15 Desember 2026).
+Aplikasi web SPA (Single Page Application) untuk memantau **5.470 kamera CCTV lalu lintas** (Jakarta, Jakarta Timur, Tol, Bekasi, Bogor, Tangerang, Puncak, Nusantara, Dunia) beserta **16 layer intel real-time** (Gempa BMKG/USGS, NASA FIRMS, KLHK SiPongi, Satelit SGP4, Penerbangan ADS-B, Angin Open-Meteo, Radar Hujan RainViewer, Cuaca Ekstrem EONET, Bus & Halte TransJakarta, Kapal AIS, Peluncuran Roket, Berita & Radio Dunia, Selat Strategis, Garis Konflik, Kanal TV).
 
-## Isi
+## Arsitektur & Stack
+- **Frontend**: React 19, TypeScript, Vite, CSS Design Tokens (Light/Dark + 5 palet + Glass/Solid), GSAP (GreenSock Animation Platform), Lucide Icons, Leaflet 2D, HLS.js, `satellite.js`.
+- **Backend**: Express + Vite Middleware (`server.js`) dengan proxy HLS anti-CORS (`/api/proxy/stream`), Server-Sent Events (`/api/sse`), dataset kamera base terkompresi gzip (`/api/cameras-base`), dan endpoint intel.
+- **Pengujian**: Vitest (`npm test`) untuk utilitas format, filter/selektor kamera, pencarian terdekat Haversine, routing, dan aturan reduced-motion.
 
-- **216.814 kamera** — registri dasar Indonesia (Pemprov DKI, ATCS, tol, TransJakarta, dll.)
-  digabung dengan kamera publik Argos Atlas, dikelompokkan per kategori lokasi
-  (Jakarta, Jakarta Timur, Tol, Bekasi, Bogor, Tangerang, Puncak, Nusantara, Dunia).
-- **Badge LIVE yang terverifikasi** — server mengecek master playlist HLS + segmen
-  sebelum kamera boleh berlabel LIVE; yang mati di sumbernya berlabel MATI.
-- **Lazy loading** — kamera Argos dimuat per viewport (bbox), bukan semuanya sekaligus.
-- **Layer Intel** — satelit orbital (CelesTrak TLE + SGP4), penerbangan ADS-B,
-  gempa (USGS + BMKG), kebakaran (NASA FIRMS), cuaca buruk (NASA EONET),
-  angin (Open-Meteo), radar hujan RainViewer dengan timeline, peluncuran roket,
-  kapal AIS (Digitraffic, Laut Baltik), radio dunia (radio-browser.info),
-  layer Argos (selat & chokepoint, garis depan, kanal TV), TransJakarta,
-  titik api KLHK, klik peta = CCTV terdekat, share-link tampilan, pencarian koordinat.
-- **Mode sensor** FLIR / NVG / CRT / Noir dan **HUD taktis + kotak deteksi**,
-  diport dari fitur God's Eye View (bilawalsidhu/gods-eye-view) ke arsitektur 2D.
-- Kartu kamera compact dengan minimize + drag-reorder, palette Ctrl+K, tema terang/gelap.
-
-## Menjalankan
-
-```bash
-node server.js        # PORT env opsional, default 8899
+## Struktur Direktori
+```text
+src/
+  app/          # AppShell persisten (sidebar, topbar, overlay global)
+  charts/       # Grafik SVG animatif (BarChart, DonutChart, LineAreaChart, Sparkline, CountUpNumber)
+  components/   # SplitHeading, SlidingTabs, MagneticButton, CameraCard3D, CameraPlayerModal, Drawer, CommandPalette
+  features/     # overview, map, cameras, intel, analytics, settings
+  motion/       # Token durasi/easing GSAP, reduced-motion, orchestrator hooks
+  services/     # API client, formatter Intl, Haversine, ekspor CSV/JSON
+  store/        # Typed state, pure selectors, AppContext (History API + SSE)
+  styles/       # reset, tokens, themes, components, motion, sensor-modes
+  tests/        # Unit tests Vitest
 ```
 
-Lalu buka `http://localhost:8899/`.
+## Perintah Pengembangan
+- `npm run dev` — Jalankan server Express + Vite dev pada port `3000`
+- `npm run build` — Bangun bundle produksi Vite ke `dist/`
+- `npm start` — Jalankan server mode produksi
+- `npm run lint` — Periksa tipe TypeScript (`tsc --noEmit`) & sintaks server
+- `npm test` — Jalankan unit test Vitest
 
-Catatan data: `argos-cameras.json` (±23 MB, dataset kamera Argos hasil olahan)
-tidak ikut di repo ini karena batas ukuran push; tanpa file itu server tetap
-jalan dengan kamera dasar saja. File `features/*.json` dan `argos-base-keys.json`
-sudah termasuk.
-
-## Sumber data
-
-Argos Atlas, CelesTrak, RainViewer, Digitraffic, radio-browser.info, USGS, BMKG,
-NASA FIRMS/EONET, Open-Meteo, Launch Library 2, Esri, CARTO, OpenStreetMap.
+## Motion Inventory
+| Komponen / Efek | Mekanisme GSAP / CSS | Properti GPU | Reduced Motion / Calm |
+| --- | --- | --- | --- |
+| Route Outlet Transition | `useRouteEnter` + `gsap.context()` | `opacity`, `transform` | Crossfade instan (`<= 60ms`), tanpa geser |
+| Stagger Reveal (`[data-stagger]`) | GSAP stagger capped 18 item | `opacity`, `y` | Nonaktif (langsung tampil) |
+| SplitHeading | Mask per kata + `aria-label` | `yPercent`, `opacity` | Langsung tampil tanpa translasi |
+| Sliding Nav & Tab Indicator | `useSlidingIndicator` + `ResizeObserver` | `transform`, `width`/`height` | Pindah instan (`0ms`) |
+| MagneticButton | `gsap.quickTo` (±6px, fine pointer) | `x`, `y` | Nonaktif pada touch & reduced motion |
+| CameraCard3D | Perspective tilt (±7°), glare, 180° flip, frost | `rotateX`, `rotateY`, `--gx`/`--gy` | Tilt nonaktif; tombol flip tetap berfungsi |
+| SVG Charts & KPI Count-Up | `scaleY`, `strokeDashoffset`, tween angka | SVG transform / stroke | Langsung ke nilai akhir |
+| Modal, Drawer & Command Palette | `useOverlayMotion` + FocusTrapOverlay | `opacity`, `transform` | Fade cepat tanpa skala/geser |

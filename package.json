@@ -1,0 +1,32 @@
+{
+  "name": "magic-eye-cctv",
+  "version": "19.5.0",
+  "private": true,
+  "description": "CCTV Lalu Lintas Live - Pantau Kamera Jakarta, Tol, Nusantara & Dunia",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server.js",
+    "lint": "tsc --noEmit && node --check server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "express": "^5.3.0",
+    "gsap": "^3.15.1",
+    "hls.js": "^1.7.5",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "satellite.js": "^7.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
